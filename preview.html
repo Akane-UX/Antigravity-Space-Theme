@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceGravity-X01 — Live Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #101014;
+      color: #eef1ff;
+    }
+    #root { height: 100%; display: flex; flex-direction: column; }
+    .agy-shell {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .shrink-0 {
+      height: 38px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      gap: 10px;
+      background: #14141b;
+      border-bottom: 1px solid #262634;
+    }
+    .agy-inset-shell {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+    }
+    nav.bg-sidebar {
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #14141b;
+      border-right: 1px solid #262634;
+    }
+    .agy-sidebar-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .agy-sheet {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 32px;
+      overflow-y: auto;
+    }
+    .chat-col {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .msg {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(19, 22, 50, 0.45);
+      border: 1px solid rgba(167, 139, 250, 0.22);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .surface-composer {
+      max-width: 720px;
+      width: 100%;
+      margin: 16px auto 0;
+      padding: 12px;
+      border-radius: 14px;
+      background: #1a1a24;
+      border: 1px solid #2d2d42;
+    }
+    .surface-composer-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      color: #c2c8e8;
+    }
+    code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <div class="agy-shell">
+      <div class="shrink-0">
+        <span>Antigravity</span>
+        <span style="opacity:0.55;font-weight:400;">· SpaceGravity-X01 Local Preview</span>
+      </div>
+      <div class="agy-inset-shell">
+        <nav class="bg-sidebar" aria-label="Sidebar">
+          <div class="agy-sidebar-row" data-active="true">SpaceGravity-X01</div>
+          <div class="agy-sidebar-row">RustyFiles-X01</div>
+          <div class="agy-sidebar-row">Serpantinum v2.7.3</div>
+          <div class="agy-sidebar-row">CyberLearn-X01</div>
+        </nav>
+        <main class="agy-sheet">
+          <div class="chat-col" style="--max-conversation-width: 720px;">
+            <div class="msg">
+              <strong>SpaceGravity-X01 Live Preview</strong><br>
+              Klik tombol <code>Space</code> di pojok kanan atas atau tekan <code>Ctrl+Alt+G</code> untuk mengganti preset galaksi (<em>Andromeda</em>, <em>Nebula</em>, <em>Horizon</em>), mode <em>Smooth / ASCII</em>, intensitas, kecepatan rotasi, dan blur glassmorphism.
+            </div>
+            <div class="msg">
+              Animasi di belakang terdiri dari <strong>galaksi spiral 3-lengan berputar</strong>, <strong>lapisan nebula bernapas</strong>, <strong>starfield berkelip</strong>, dan <strong>bintang jatuh berkala</strong> — 100% lokal tanpa koneksi internet.
+            </div>
+          </div>
+          <div class="surface-composer" style="--max-conversation-width: 720px;">
+            <div class="surface-composer-card">
+              Ketik pesan Anda di sini... (Composer Glassmorphism Preview)
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+  <script src="./space-scene.js"></script>
+  <script src="./space-ui.js"></script>
+</body>
+</html>
